@@ -2,17 +2,19 @@
 
 Tokenwise is a free LLM cost checkup for engineering leads and founders who need to understand rising API bills. It compares workload economics across six providers and explains the savings it estimates from right-sized models, caching, batch, routing, and committed capacity.
 
-**Status:** local MVP implemented and verified with lint, TypeScript checks, 15 unit tests, and a production build. Manual cost analysis works without secrets. Supabase-backed report storage, Resend delivery, and AI intake require environment setup. This checkout is not deployed; add real screenshots and a demo link before submission.
+**Status:** local MVP implemented and verified with lint, TypeScript checks, 15 unit tests, and a production build. Manual cost analysis works without secrets. Supabase-backed report storage, Resend delivery, and AI intake require environment setup. Three screenshots below were captured from the running app. This checkout is not deployed.
 
-## Screenshots and demo
+## Screenshots
 
-Capture three screenshots from the running app and place them here before submission:
+These show the actual local app; the results use illustrative inputs and are not customer data.
 
-- `docs/screenshots/landing.png` — landing and workload form
-- `docs/screenshots/results.png` — breakdown and model comparison
-- `docs/screenshots/mobile.png` — narrow-screen results
+![Tokenwise landing page](public/docs/screenshots/landing.jpg)
 
-Demo video: add a short walkthrough link here after recording.
+![Illustrative cost results and report capture](public/docs/screenshots/results.jpg)
+
+![Tokenwise results on a narrow viewport](public/docs/screenshots/mobile.jpg)
+
+Demo video: omitted at the candidate's request.
 
 ## Quick start
 
@@ -36,8 +38,8 @@ See `.env.example`. `OPENAI_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and `RESEND_A
 
 ## Deployment
 
-Not deployed yet. Add the public URL here after deploying and verifying it from a logged-out browser.
+Not deployed yet. There is no Git remote configured in this checkout. Add the public URL here after deploying and verifying it from a logged-out browser.
 
 ## Notes before submission
 
-The required interviews and earlier daily work records were not supplied; `CUSTOMER_CONVERSATIONS.md` stays a blank capture sheet and `BUILD_LOG.md` records only work observed on the final day. This checkout also needs a public GitHub repository, a deployed URL, three screenshots, a demo recording, configured service credentials, and a green remote CI run before it meets the assignment's submission checklist.
+Three real customer conversations and earlier daily work records were not supplied. `CUSTOMER_CONVERSATIONS.md` stays blank, and `BUILD_LOG.md` records only work observed on the final day. The local history contains commits from today's documented work only; it cannot satisfy the five-day commit requirement without inventing history. A public GitHub repository, deployed URL, configured service credentials, and green remote CI run remain outstanding. The demo video is intentionally omitted at the candidate's request.
