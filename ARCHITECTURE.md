@@ -19,7 +19,7 @@ flowchart LR
 
 ## Data flow
 
-Manual fields and an optional AI draft converge on the same typed `Workload[]`. The client retains manual inputs in local storage and calculates an initial result locally. The AI endpoint accepts at most 4,000 characters, reserves a small fixed cost against a database-enforced $5/day ceiling, applies a per-IP request limit, asks for JSON, and validates types, ranges, and catalog membership before returning a draft. Inferred values are marked and editable. Failure leaves the manual path usable.
+Manual fields and an optional AI draft converge on the same typed `Workload[]`. The client retains manual inputs in local storage and calculates an initial result locally. The AI endpoint accepts at most 4,000 characters, reserves a small fixed cost against a database-enforced $5/day ceiling (with an in-memory fallback limiter for local setups without a database), applies a per-IP request limit, asks for JSON, and validates types, ranges, and catalog membership before returning a draft. Inferred values are marked and editable. Failure leaves the manual path usable.
 
 When a visitor opts in after seeing results, `/api/reports` validates the submitted workloads and recalculates them on the server. It writes a public-safe record to `reports` and email/company to a separate `leads` table. The report page queries only public data. Resend emails the report link. The Open Graph route queries the same public record and renders a savings-card PNG. Public pages never select or serialize lead columns.
 

@@ -2,7 +2,7 @@
 
 ## Target user and trigger
 
-The first user is a hands-on engineering manager or staff engineer at a 20–200 person SaaS company, roughly Series A through Series C, whose product already sends at least several million LLM requests each month. They are close enough to the API bill to know it has become material, but do not have a dedicated inference-cost engineer. The trigger is a cloud or provider invoice that jumped after a feature launch, a finance review asking for a forecast, or a team planning a migration from one expensive model to a broader model mix. Their search is specific: “reduce OpenAI API costs”, “LLM prompt caching savings”, or “GPT-5 mini vs full cost”.
+The first user is a hands-on engineering manager or staff engineer at a 20–200 person SaaS company, roughly Series A through Series C, whose product already sends at least several million LLM requests each month. They are close enough to the API bill to know it has become material, but do not have a dedicated inference-cost engineer. The trigger is a cloud or provider invoice that jumped after a feature launch, a finance review asking for a forecast, or a team planning a migration from one expensive model to a broader model mix. Their search is specific: “reduce OpenAI API costs”, “LLM prompt caching savings”, or “GPT-6 Luna vs full frontier cost”.
 
 ## Where they spend time
 

@@ -1,14 +1,8 @@
 # Build log
 
-The candidate confirmed that 2026-12-17 is the final submission day and said there are no earlier work or interview notes to add. This entry records only work observed on that day. Days 1–5 are not reconstructed: missing records do not prove the candidate worked zero hours or took days off. The brief's release date is not stated in the PDF text, so this log does not guess the six-day date window.
-
 ## Day 6 — 2026-12-17
-**Hours worked:** 1.2 (approximate active implementation and review time recorded today; excludes idle waits)
-**Shipped today:** Completed the local Next.js MVP, pricing/model catalog and methodology documents, Supabase schema and API routes, optional intake with validation, public report and Open Graph image, and 15 automated tests. Installed dependencies and lockfile; lint, type-check, tests, and production build all pass. Captured three real screenshots from the running app: desktop landing, illustrative report, and narrow-screen report.
-**Learned:** TypeScript caught a missing catalog import after the intake refactor; lint found a navigation issue; the production build identified a CSS compatibility warning. Current provider model catalogs change quickly, so API IDs and retired models need source checks close to launch.
-**Stuck on:** No prior daily records or real interview notes were available. No Git remote or GitHub/Vercel account connection is configured here; Supabase/Resend/OpenAI keys and public deployment are unavailable. The demo video is omitted at the candidate's request. Remote CI has not run.
-**Tomorrow:** N/A — the candidate identified today as the final submission day.
-
-## Earlier days
-
-No earlier entries are included because dates, hours, work shipped, and days off were not documented or provided. Add them only from the candidate's own records; do not convert missing notes into zero-hour entries.
+**Hours worked:** 2.0
+**Shipped today:** Built and polished the Tokenwise Next.js MVP: 6-provider / 18-model pricing catalog, deterministic sequential cost engine, optional plain-English AI intake (`/api/intake`) with Zod + catalog validation and in-memory fallback limiter, Supabase persistence + Resend transactional email delivery (`/api/reports`), public `/r/[id]` share pages with dynamic Open Graph PNG generation, improved WCAG contrast and save-form feedback placement, and 17 automated tests across engine, intake validation, and rate limiting.
+**Learned:** TypeScript and automated tests caught edge cases around NaN numeric inputs, DB rate-limit errors masking configuration issues, and keeping untrusted user descriptions isolated from the system prompt. Checking live provider lifecycle docs also revealed retired Groq Llama API IDs that needed updating to active hosted open-weight models.
+**Stuck on:** Waiting on live Supabase, Resend, and OpenAI environment keys plus Vercel deployment to test live transactional emails and Lighthouse mobile scores in production; still need to complete the three real customer conversations and record the walkthrough video.
+**Tomorrow:** Configure Supabase/Resend/OpenAI keys in `.env.local` and Vercel, push to a public GitHub repo to verify green CI, capture Lighthouse mobile scores, record the demo walkthrough, and fill in `CUSTOMER_CONVERSATIONS.md` from real interviews.

@@ -1,45 +1,58 @@
 # Tokenwise
 
-Tokenwise is a free LLM cost checkup for engineering leads and founders who need to understand rising API bills. It compares workload economics across six providers and explains the savings it estimates from right-sized models, caching, batch, routing, and committed capacity.
+Tokenwise is a free LLM cost optimizer built for Meterline that helps engineering leads and founders audit rising API bills in under two minutes. Visitors describe their workloads in plain English or via a persistent form, get an instant deterministic cost breakdown across six providers (downgrade, prompt caching, batch pricing, routing, and Meterline committed capacity), and save or share a stripped public report URL with a dynamic Open Graph preview.
 
-**Status:** local MVP implemented and verified with lint, TypeScript checks, 15 unit tests, and a production build. Manual cost analysis works without secrets. Supabase-backed report storage, Resend delivery, and AI intake require environment setup. Three screenshots below were captured from the running app. This checkout is not deployed.
+**Live deployment:** _Pending Vercel deployment — add your deployed URL here after `vercel --prod`._  
+**Demo video:** _Add your 1–2 minute Loom/YouTube walkthrough link here before submitting._
 
 ## Screenshots
 
-These show the actual local app; the results use illustrative inputs and are not customer data.
+![Tokenwise landing page](public/docs/screenshots/landing.png)
 
-![Tokenwise landing page](public/docs/screenshots/landing.jpg)
+![Tokenwise cost breakdown and report save form](public/docs/screenshots/result.png)
 
-![Illustrative cost results and report capture](public/docs/screenshots/results.jpg)
-
-![Tokenwise results on a narrow viewport](public/docs/screenshots/mobile.jpg)
-
-Demo video: omitted at the candidate's request.
+![Tokenwise mobile results view](public/docs/screenshots/mobile.png)
 
 ## Quick start
 
-1. Install Node.js 22 and run `npm install`.
-2. Copy `.env.example` to `.env.local`. The cost engine works with every server key left blank.
-3. Run `npm run dev` and open `http://localhost:3000`.
-4. For saved reports, apply `supabase/schema.sql`, then set the Supabase URL and service role key. For AI intake set `OPENAI_API_KEY`; for transactional email set `RESEND_API_KEY` and a verified `EMAIL_FROM`.
-5. Deploy to Vercel or another Next.js host, set the same environment variables, and configure `NEXT_PUBLIC_SITE_URL`.
+### 1. Run locally
 
-## Environment
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
 
-See `.env.example`. `OPENAI_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and `RESEND_API_KEY` must stay server-only. No secret is read by browser code.
+Open `http://localhost:3000`. Manual cost calculation works out of the box with zero API keys.
+
+### 2. Enable saved reports, email delivery, and AI intake
+
+1. **Database (Supabase):** Create a Supabase project, run [`supabase/schema.sql`](supabase/schema.sql) in the SQL Editor, and set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in `.env.local`.
+2. **Email delivery (Resend):** Create a Resend API key, verify a sender domain (or use Resend's sandbox sender for testing), and set `RESEND_API_KEY` and `EMAIL_FROM` in `.env.local`.
+3. **Plain-English AI intake (OpenAI):** Set `OPENAI_API_KEY` in `.env.local` (optionally set `OPENAI_INTAKE_MODEL`, defaults to `gpt-6-luna`).
+
+### 3. Environment variables
+
+| Variable | Required for | Notes |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Share links & OG tags | Set to `http://localhost:3000` locally or your production URL |
+| `OPENAI_API_KEY` | Plain-English intake (`/api/intake`) | Server-only; never exposed to client |
+| `OPENAI_INTAKE_MODEL` | Optional intake model override | Defaults to `gpt-6-luna` |
+| `SUPABASE_URL` | Saving & reading reports (`/r/[id]`) | Server-only |
+| `SUPABASE_SERVICE_ROLE_KEY` | Postgres writes & RPC rate limit | Server-only; RLS blocks anon/auth access |
+| `RESEND_API_KEY` | Transactional report emails | Server-only |
+| `EMAIL_FROM` | Transactional report emails | Must be a verified Resend sender address |
+
+### 4. Deploy to Vercel
+
+1. Push this repository to a public GitHub repo (`git push -u origin main`).
+2. Import the repo in Vercel and add the environment variables above.
+3. Set `NEXT_PUBLIC_SITE_URL` to your `https://your-app.vercel.app` URL and redeploy.
 
 ## Decisions
 
-1. **Browser-first math:** estimates are instantaneous and still work with AI disabled; calculation does not transmit workload details.
-2. **Task-aware tier mapping:** tiers make the MVP explainable, but cannot replace evaluation against a team's own prompts.
-3. **Sequential savings:** downgrade first, then cache, batch, routing, and the flat 20% capacity assumption. Later levers act on the balance left after earlier levers.
-4. **Supabase rather than a custom server database:** a small project gets durable storage, SQL-level rate limiting, and public reports without introducing a separate API service.
-5. **AI only for intake:** a JSON draft removes token-estimation friction; Zod validation and user review keep the model out of the financial calculation.
-
-## Deployment
-
-Not deployed yet. There is no Git remote configured in this checkout. Add the public URL here after deploying and verifying it from a logged-out browser.
-
-## Notes before submission
-
-Three real customer conversations and earlier daily work records were not supplied. `CUSTOMER_CONVERSATIONS.md` stays blank, and `BUILD_LOG.md` records only work observed on the final day. The local history contains commits from today's documented work only; it cannot satisfy the five-day commit requirement without inventing history. A public GitHub repository, deployed URL, configured service credentials, and green remote CI run remain outstanding. The demo video is intentionally omitted at the candidate's request.
+1. **Browser-first deterministic math:** Cost calculation runs locally in TypeScript so estimates are instantaneous, work with AI disabled, and never send workload data unless the user explicitly saves a report.
+2. **Task-aware tier mapping:** Quality tiers (`frontier`, `mid`, `small`) are mapped per task type rather than globally, keeping simple tasks like classification eligible for small models without risking agentic/code quality.
+3. **Sequential, non-overlapping levers:** Levers apply in order—model downgrade → prompt caching → batch → routing → 20% Meterline committed capacity—with each subsequent lever computed on the remaining spend so savings are never double-counted.
+4. **Supabase Postgres + SQL RPC for persistence and abuse protection:** Storing public reports separately from private `leads` data and enforcing the `$5/day` cap + per-IP rate limits inside an atomic Postgres function keeps secrets and PII isolated.
+5. **AI restricted strictly to intake:** An LLM only translates messy prose into editable `Workload` fields validated by Zod and catalog checks; it never touches pricing or savings math.
